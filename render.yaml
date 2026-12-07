@@ -3,12 +3,6 @@
 # no longer offers a free Postgres, create a Neon database and set DATABASE_URL
 # on the web service instead. The app only needs a Postgres connection string.
 
-databases:
-  - name: atm-cash-db
-    plan: free
-    databaseName: atm_cash
-    user: atm_cash_user
-
 services:
   - type: web
     name: atm-cash-monitoring
@@ -21,9 +15,9 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: atm-cash-db
-          property: connectionString
+        sync: false
+      - key: LIVE_FEED_AUTOSTART
+        value: "false"
       - key: SWITCH_POLL_MS
         value: "300000"
       - key: CASH_ALERT_PCT
@@ -33,7 +27,7 @@ services:
       - key: SIMULATOR_TICK_MS
         value: "4000"
       - key: SIMULATOR_MAX_MS
-        value: "900000"
+        value: "14400000"
       - key: SESSION_SECRET
         sync: false
       - key: ADMIN_PASSWORD
