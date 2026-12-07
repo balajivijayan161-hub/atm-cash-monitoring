@@ -11,7 +11,7 @@ router.get('/live-feed/status', asyncRoute(async (req, res) => {
 }));
 
 router.post('/live-feed/start', asyncRoute(async (req, res) => {
-  startSimulator();
+  const status = startSimulator();
   await recordChange(req, {
     action: 'update',
     entity: 'live feed',
@@ -19,7 +19,7 @@ router.post('/live-feed/start', asyncRoute(async (req, res) => {
     before: { running: false },
     after: { running: true },
   });
-  res.redirect('/?notice=Live Feed started. It stops itself after 15 minutes.');
+  res.redirect(`/?notice=Live Feed started. It stops itself after ${status.maxMinutes} minutes.`);
 }));
 
 router.post('/live-feed/stop', asyncRoute(async (req, res) => {

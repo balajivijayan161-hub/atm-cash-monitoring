@@ -31,6 +31,7 @@ function getSimulatorStatus() {
     stopsAt: state.stopsAt,
     ticks: state.ticks,
     lastBatchId: state.lastBatchId,
+    maxMinutes: Math.round(limits().maxMs / 60000),
   };
 }
 

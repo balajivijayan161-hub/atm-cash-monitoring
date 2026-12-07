@@ -7,7 +7,7 @@
   <% if (can.liveFeed) { %><form method="post" action="<%= simulator.running ? '/live-feed/stop' : '/live-feed/start' %>">
     <%- csrfField %>
     <button class="btn <%= simulator.running ? 'btn-danger' : 'btn-primary' %>" type="submit"><%= simulator.running ? 'Stop Live Feed' : 'Live Feed' %></button>
-    <% if (simulator.running) { %><p class="hint">The live feed is on and stops itself after 15 minutes.</p><% } %>
+    <% if (simulator.running) { %><p class="hint">The live feed is on and stops itself after <%= simulator.maxMinutes %> minutes.</p><% } %>
   </form><% } %>
 </header>
 
