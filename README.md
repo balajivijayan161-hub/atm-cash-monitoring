@@ -197,8 +197,8 @@ It gzip-compresses `.log`, `.ej`, and `.jrn` files, stores them under `ej_archiv
 
 ## Limitations
 
-- No sign-in. Anyone who can open the site can edit the sample ledger.
-- The forecast is a same-weekday average. It does not model holidays, paydays, or a trend.
+- Sign-in is required. Role-based access control limits which pages and records an account can open or change.
+- The forecast is a same-weekday average over 28 days, multiplied by salary-day, month-end, and holiday factors. It is not a fitted trend.
 - Planning compares that one-day forecast with cash still in the machine, then tops the machine up toward four days of that forecast, capped by cassette capacity.
 - The switch file is a daily total per ATM, not an ISO 8583 message log.
 - The EJ script is a host utility. The site only documents it.
