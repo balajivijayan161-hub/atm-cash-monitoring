@@ -2,7 +2,7 @@ const { pool, applySchema } = require('./db');
 const { seedIfEmpty } = require('../db/seed');
 const { createApp } = require('./app');
 const { startInboundPoller, stopInboundPoller } = require('./services/inboundPoller');
-const { stopSimulator } = require('./services/simulator');
+const { startSimulator, stopSimulator } = require('./services/simulator');
 const { closeLiveFeedDowntime } = require('./services/ingestionRules');
 const { seedAccessUsers } = require('./auth/accounts');
 
@@ -35,6 +35,7 @@ async function main() {
     console.log(`ATM cash operations listening on ${port}`);
   });
   startInboundPoller();
+  if (process.env.LIVE_FEED_AUTOSTART === 'true') startSimulator();
   const pruneTimer = setInterval(() => {
     pool.query('DELETE FROM session WHERE expire < NOW()').catch((err) => console.error(err));
   }, 15 * 60 * 1000);

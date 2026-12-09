@@ -94,7 +94,7 @@ p { margin: 0; }
 .errors { background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
 .errors ul { margin: 0; padding-left: 18px; }
 
-.kpi-grid, .link-grid, .chart-grid { display: grid; gap: 12px; }
+.kpi-grid, .chart-grid { display: grid; gap: 12px; }
 .kpi-grid { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
 .kpi, .card, .total-panel {
   background: var(--card);
@@ -122,20 +122,26 @@ p { margin: 0; }
 .chart-box.compact { height: 180px; }
 .chart-box canvas { display: block; }
 
-.link-grid { grid-template-columns: repeat(3, 1fr); }
-.link-grid a {
-  display: block;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px;
-  text-decoration: none;
-  color: inherit;
-  min-height: 100%;
+.link-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
 }
-.link-grid a:hover { border-color: var(--brass); }
-.link-grid strong { display: block; margin-bottom: 4px; }
-.link-grid span { color: var(--muted); font-size: 14px; }
+.link-grid a {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #d9d0c2;
+  border-radius: 999px;
+  padding: 6px 12px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.2;
+}
+.link-grid a:hover { border-color: var(--brass); color: var(--ink); }
+.link-grid strong { font-weight: 600; }
 
 .table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -258,13 +264,13 @@ pre.script {
   .nav { display: flex; flex: 0 0 auto; flex-wrap: nowrap; gap: 2px; min-width: 0; max-width: none; overflow: visible; }
   .nav a { white-space: nowrap; flex: 0 0 auto; }
   .nav-label { display: none; }
-  .kpi-grid, .link-grid, .chart-grid, .form-grid, .meta, .two-col, .split { grid-template-columns: 1fr 1fr; }
+  .kpi-grid, .chart-grid, .form-grid, .meta, .two-col, .split { grid-template-columns: 1fr 1fr; }
   .page-head { flex-direction: column; align-items: flex-start; }
   .page-head h1 { font-size: 30px; }
 }
 @media (max-width: 640px) {
   .content { padding: 16px 14px 36px; }
-  .kpi-grid, .link-grid, .chart-grid, .form-grid, .meta, .two-col, .split { grid-template-columns: minmax(0, 1fr); }
+  .kpi-grid, .chart-grid, .form-grid, .meta, .two-col, .split { grid-template-columns: minmax(0, 1fr); }
   .total-panel { position: static; }
   table.stack-rows thead { display: none; }
   table.stack-rows,
